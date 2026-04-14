@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Q4 Drill 2</title>
+
+    <style>
+         #kWh{
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+         }
+         
+         body{
+            background-image: url(flarebg.jpg);
+            backdrop-filter: blur(5px);
+            background-size: cover;
+         }
+
+         h3{
+            text-align: center;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+         }
+
+         .navbar {
+        background-image: url(oohfirescary.jpg); color: white;
+        background-size: cover;
+        padding: 10px 20px;
+        display: flex;
+        justify-content: space-between;
+        }
+
+        .navbar ul{
+    background-image: url(oohfirescary.jpg);
+    list-style-type: none;
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.navbar a:hover{
+    background-color: rgba(100, 26, 26, 0.45);
+}
+
+
+.navbar .logo {
+    height: 50px;
+    animation: spinIn 1s ease-out;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+         .form-control::placeholder{
+            text-align: center;
+            color: rgb(2, 2, 109); 
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .form-control{
+            text-align: center;
+        }
+        i{
+            font-size: 9px;
+        }
+        
+    </style>
+    
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <img src="flareon.webp" style="height: 80px; width: 80px;">
+            <ul class="nav-links">
+                <li><a href="index.html"> home </a></li>
+                <li><a href="elec.html"> electricity consumption </a></li>
+                <li><a href="heat.html"> heat index </a></li>
+            </ul>
+        </nav>
+    </header>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <main>
+            <div class="header">
+            <h3 style="color: aliceblue;">Heat Index Checker</h3>
+            <h3>🔥🔥🔥</h3>
+            </div>
+            <h3><img src="flarestamp.png"></h3>
+            <br>
+            <br>
+    
+        <div class="container w-100 rounded-5 d-flex justify-content-center align-items-center">
+    
+            <div class="row bg-dark rounded-5 p-4" style="width: 600px;">
+
+                <div class="col-lg-8 justify-content-center align-items-center">
+
+                    <h3 class="text-warning">Heat Index Checker</h3>
+                    <details ontoggle="instruct()">
+                        <summary>Note:</summary>
+                        <i id="note"></i>
+                    </details>
+                    <br>
+
+                    <form>
+                       
+                        <label id="deg" class="m-2">Degree in °C</label>
+
+                        <input type="number" class="form-control mb-3" id="temp" placeholder="Input degree value">
+
+                        <label id="deg" class="m-2">humidity in %</label>
+
+                        <input type="number" class="form-control mb-3" id="humid" placeholder="Input percentage value">
+                    
+                        <button type="button" class="btn btn-warning" onclick="HeatIndex()" >Check</button>
+
+                        <br><br><p><span id="message1" style="color: red; " class="fst-italic"></span></p>
+                    
+                    </form>
+                </div>
+
+                <div class="col-lg-4 d-flex justify-content-center align-items-center">
+                     <img src="flareon.webp" style="height: 200px;" class="mx-auto d-block">  
+                </div>
+            </div>
+
+
+        </div>
+   
+
+    <script>
+        function HeatIndex() {
+            let temp, humidity, HI, status;
+            temp = parseFloat(document.getElementById("temp").value);
+            humidity = parseFloat(document.getElementById("humid").value);
+           
+            HI = temp + (0.33 * humidity) - 4; //heat index (how hot it feels), is determined by combining the air temperature (temp) with 33% of the humidity value, then subtracting 4 to adjust the result.
+
+            status = ""; // initialize empty value
+
+                switch(true) {
+                    case (HI <= 27):
+                        status = "quite breezy!";
+                        break;
+                    case (HI <= 32):
+                        status = "just a little warm";
+                        break;
+                    case (HI <= 37):
+                        status = "oof it's a little hot out, isn't it? put on some sunscreen!";
+                        break;
+                    case (HI <= 41):
+                        status = "ouch! its hot! caution!!";
+                        break;
+                    default:
+                        status = "OH IT BURNS STAY INSIDE ITS DANGEROUS";
+                }
+
+                alert('Heat Index: ' + HI.toFixed(1) + '°C' + '\n' + 'Status: ' + status);
+            }
+
+            function instruct(){
+                document.getElementById("note").innerHTML = "Input the temperature (°C) and humidity (%), then click Check to see the heat index and its status.";
+            }
+        
+    </script>
+    </main>
+    </body>
+    </html>
